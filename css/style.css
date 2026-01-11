@@ -1,0 +1,357 @@
+/* IBONARIUM DRUM MACHINE • V2.0 PRO STYLES */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg: #000;
+    --panel: #0a0a0a;
+    --neon-blue: #00f7ff;
+    --neon-pink: #ff007a;
+    --neon-green: #39ff14;
+    --neon-orange: #ff9e00;
+    --text: #eee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 1000px;
+    height: 98vh;
+    padding: 10px;
+}
+
+.rack-mount {
+    background: var(--panel);
+    border: 2px solid #222;
+    border-radius: 8px;
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 1), inset 0 0 10px #000;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 10px;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: var(--text);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    justify-content: center;
+}
+
+.bpm-display {
+    background: #000;
+    border: 1px solid #333;
+    padding: 5px 10px;
+    color: var(--neon-pink);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.isolator-rack {
+    display: flex;
+    gap: 5px;
+    border-left: 1px solid #222;
+    padding-left: 10px;
+}
+
+.transport-controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background: #111;
+    border: 1px solid #333;
+    color: var(--text);
+    padding: 8px 15px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: #222;
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+#btn-play:active {
+    background: var(--neon-green);
+    color: #000;
+}
+
+#btn-stop:active {
+    background: var(--neon-pink);
+    color: #000;
+}
+
+.section-box {
+    background: #050505;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 10px;
+    flex: 2;
+    overflow-y: auto;
+}
+
+/* Hide scrollbar but allow scroll */
+.section-box::-webkit-scrollbar {
+    display: none;
+}
+
+.section-label {
+    font-size: 10px;
+    color: #444;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.drum-channel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 5px;
+    padding: 5px;
+    border-bottom: 1px solid #111;
+}
+
+.drum-header {
+    width: 60px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+}
+
+.solo-btn {
+    font-size: 9px;
+    color: #444;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.solo-btn.active {
+    color: var(--neon-orange);
+}
+
+.drum-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* KNOB STYLES */
+.knob-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 45px;
+}
+
+.knob-wrap {
+    width: 32px;
+    height: 32px;
+    background: #111;
+    border-radius: 50%;
+    border: 2px solid #333;
+    position: relative;
+    cursor: crosshair;
+}
+
+.knob {
+    width: 100%;
+    height: 100%;
+}
+
+.knob::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 2px;
+    height: 8px;
+    background: var(--neon-blue);
+    transform-origin: bottom center;
+}
+
+.knob-label {
+    font-size: 8px;
+    color: #666;
+}
+
+.sequencer-steps {
+    display: grid;
+    grid-template-columns: repeat(32, 1fr);
+    gap: 2px;
+    flex: 1;
+}
+
+.step-btn {
+    height: 30px;
+    background: #111;
+    border: 1px solid #222;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.step-btn.active {
+    background: var(--neon-pink);
+    box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.melodic-step.active {
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    color: #000;
+    font-size: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.melodic-step.sustain-part {
+    background: rgba(0, 247, 255, 0.4);
+    box-shadow: inset 0 0 5px var(--neon-blue);
+    border-left: none;
+    border-right: none;
+    z-index: 1;
+}
+
+.melodic-step.sustain-head {
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.step-btn.playing {
+    border-color: #fff;
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+/* BOTTOM SECTION */
+.bottom-block {
+    display: flex;
+    gap: 15px;
+    flex: 1.5;
+    min-height: 180px;
+}
+
+.fx-rack {
+    flex: 1;
+    background: #050505;
+    border: 1px solid #222;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.fx-group {
+    border: 1px solid #1a1a1a;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fx-title {
+    font-size: 9px;
+    color: #444;
+    text-align: center;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #111;
+}
+
+.fx-knobs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.keyboard-section {
+    flex: 2;
+    background: #050505;
+    border: 1px solid #222;
+    padding: 5px;
+    display: flex;
+}
+
+.keyboard {
+    flex: 1;
+    display: flex;
+    position: relative;
+    background: #000;
+}
+
+.key {
+    flex: 1;
+    border: 1px solid #000;
+    cursor: pointer;
+    position: relative;
+}
+
+.key.white {
+    background: #eee;
+    z-index: 1;
+}
+
+.key.black {
+    background: #222;
+    position: absolute;
+    height: 60%;
+    width: 2.5%;
+    /* Approximate for overlapping */
+    z-index: 2;
+}
+
+.key.pressed {
+    background: var(--neon-pink) !important;
+}
+
+/* Mobile adaptation adjustments */
+@media (max-width: 1000px) {
+    .container {
+        width: 100%;
+        height: auto;
+        overflow-y: auto;
+    }
+}
